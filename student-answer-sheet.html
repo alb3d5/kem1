@@ -1,0 +1,1149 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>نماذج الإجابة - نظام KEM</title>
+    <style>
+        /* أنماط التنقل والواجهة */
+        .main-nav {
+            background: #2c3e50;
+            padding: 1rem;
+            display: flex;
+            gap: 1rem;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+        
+        .main-nav a {
+            color: white;
+            text-decoration: none;
+            padding: 0.5rem 1rem;
+            border-radius: 4px;
+            transition: background 0.3s;
+        }
+        
+        .main-nav a:hover, .main-nav a.nav-active {
+            background: #3498db;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+        
+        .header {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+        
+        .controls {
+            background: #f8f9fa;
+            padding: 20px;
+            border-radius: 8px;
+            margin-bottom: 20px;
+        }
+        
+        .control-group {
+            margin-bottom: 20px;
+        }
+        
+        .form-row {
+            display: flex;
+            align-items: center;
+            margin-bottom: 10px;
+            gap: 10px;
+        }
+        
+        .form-row label {
+            min-width: 150px;
+            font-weight: bold;
+        }
+        
+        .action-buttons {
+            display: flex;
+            gap: 10px;
+            justify-content: center;
+            margin-top: 20px;
+            flex-wrap: wrap;
+        }
+        
+        .btn {
+            padding: 10px 20px;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+            font-weight: bold;
+            transition: background 0.3s;
+        }
+        
+        .btn-primary { background: #3498db; color: white; }
+        .btn-secondary { background: #95a5a6; color: white; }
+        .btn-info { background: #17a2b8; color: white; }
+        .btn-success { background: #27ae60; color: white; }
+        .btn-warning { background: #f39c12; color: white; }
+        
+        .btn:hover { opacity: 0.9; }
+        
+        .hidden { display: none; }
+        
+        .exam-preview {
+            background: white;
+            border: 2px solid #bdc3c7;
+            border-radius: 8px;
+            margin-top: 20px;
+            padding: 20px;
+        }
+        
+        .preview-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+            padding-bottom: 10px;
+            border-bottom: 2px solid #ecf0f1;
+        }
+        
+        .btn-small { padding: 5px 10px; font-size: 12px; }
+        
+        /* أنماط نموذج الإجابة المدمج */
+        .page-container { 
+            width: 18.5cm; 
+            min-height: 13cm; 
+            margin: 0 auto; 
+            padding: 12px; 
+            border: 2px solid #000; 
+            box-sizing: border-box; 
+            position: relative; 
+            background: white; 
+        }
+        
+        /* مربعات المحاذاة */
+        .alignment-markers { position: absolute; width: 100%; height: 100%; top: 0; left: 0; pointer-events: none; } 
+        .alignment-marker { position: absolute; border: 2px solid #000; width: 15px; height: 15px; } 
+        .marker-tl { top: 10px; left: 10px; } 
+        .marker-tr { top: 10px; right: 10px; } 
+        .marker-bl { bottom: 10px; left: 10px; } 
+        .marker-br { bottom: 10px; right: 10px; } 
+        
+        /* العنوان الرئيسي */
+        .main-header { text-align: center; margin-bottom: 10px; padding: 5px; } 
+        .main-title { font-size: 22px; font-weight: bold; margin: 0; color: #2c3e50; } 
+        
+        /* قسم المعلومات الشخصية */
+        .personal-info { display: grid; grid-template-columns: 2fr 1fr 1fr; gap: 15px; margin-bottom: 15px; padding: 10px; background: #f8f9fa; border-radius: 8px; border: 1px solid #bdc3c7; } 
+        .info-item { display: flex; flex-direction: column; gap: 5px; } 
+        .info-label { font-weight: bold; font-size: 12px; color: #2c3e50; margin-bottom: 3px; } 
+        .info-input { padding: 6px; border: 1px solid #bdc3c7; border-radius: 6px; text-align: right; background: white; } 
+        .name-input { width: 100%; } 
+        
+        /* الشبكة الرئيسية */
+        .main-grid { display: grid; grid-template-columns: auto 1fr; gap: 10px; padding: 0 5px; height: 9cm; } 
+        
+        /* قسم رقم الطالب */
+        .student-id-section { border: 2px solid #2c3e50; padding: 8px; border-radius: 8px; background: #ecf0f1; box-shadow: 0 2px 4px rgba(0,0,0,0.1); position: relative; height: 100%; } 
+        .student-id-header { text-align: center; font-weight: bold; font-size: 14px; margin-bottom: 8px; padding-bottom: 5px; border-bottom: 1px solid #2c3e50; color: #2c3e50; } 
+        .write-section { margin-bottom: 10px; padding: 6px; border: 1px dashed #7f8c8d; border-radius: 4px; background: white; text-align: center; font-size: 12px; color: #34495e; } 
+        .write-line { border-bottom: 1px solid #7f8c8d; height: 18px; margin: 5px 0; } 
+        .student-id-container { display: grid; grid-template-columns: auto 1fr; gap: 3px; align-items: start; } 
+        .student-numbers { display: flex; flex-direction: column; gap: 7.7px; padding: 0 5px 0 5px; border-right: 1px solid #bdc3c7; height: fit-content; } 
+        .student-number { width: 18px; height: 20px; display: flex; align-items: center; justify-content: center; font-weight: bold; font-size: 11px; color: #2c3e50; line-height: 1; } 
+        .student-circles-grid { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 6px; } 
+        .student-circle-column { display: flex; flex-direction: column; gap: 5px; align-items: center; } 
+        .student-id-circle { width: 20px; height: 20px; border: 1.5px solid #2c3e50; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-weight: bold; font-size: 10px; cursor: pointer; transition: all 0.2s; line-height: 1; } 
+        .student-id-circle:hover { background-color: #f1c40f; } 
+        
+        /* قسم الإجابات */
+        .answers-section { border: 2px solid #2c3e50; padding: 8px; border-radius: 8px; background: #ecf0f1; box-shadow: 0 2px 4px rgba(0,0,0,0.1); position: relative; height: 100%; } 
+        .answers-header { text-align: center; font-weight: bold; font-size: 16px; margin-bottom: 8px; padding-bottom: 5px; border-bottom: 1px solid #2c3e50; color: #2c3e50; } 
+        .answers-grid { display: grid; grid-template-columns: 1fr 1fr 1fr 1fr; gap: 8px; height: 100%; } 
+        .questions-column { padding: 5px; border-radius: 4px; background: white; height: fit-content; } 
+        .column-header { text-align: center; font-weight: bold; font-size: 11px; margin-bottom: 6px; padding-bottom: 3px; border-bottom: 1px solid #7f8c8d; color: #2c3e50; } 
+        
+        /* تصميم أسئلة الاختيارات */
+        .mcq-column { display: flex; flex-direction: column; gap: 6.5px; } 
+        .mcq-item { display: flex; align-items: center; gap: 6px; padding: 2px; } 
+        .mcq-number { font-weight: bold; font-size: 11px; min-width: 18px; text-align: left; color: #2c3e50; } 
+        .mcq-circles { display: flex; gap: 6px; } 
+        .mcq-circle { width: 20px; height: 20px; border: 1.5px solid #2c3e50; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-weight: bold; font-size: 10px; cursor: pointer; transition: all 0.2s; line-height: 1; } 
+        .mcq-circle:hover { background-color: #f1c40f; } 
+        
+        /* تصميم أسئلة الصح/خطأ */
+        .tf-column { display: flex; flex-direction: column; gap: 6.5px; } 
+        .tf-item { display: flex; align-items: center; gap: 8px; padding: 2px; } 
+        .tf-number { font-weight: bold; font-size: 11px; min-width: 18px; text-align: left; color: #2c3e50; } 
+        .tf-circles { display: flex; gap: 12px; } 
+        .tf-circle { width: 20px; height: 20px; border: 1.5px solid #2c3e50; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-weight: bold; font-size: 11px; cursor: pointer; transition: all 0.2s; line-height: 1; } 
+        .tf-circle:hover { background-color: #f1c40f; } 
+        
+        /* دوائر محددة */
+        .selected { background-color: #3498db; color: white; border-color: #2980b9; } 
+        
+        /* دوائر الإجابة الصحيحة */
+        .correct-answer { background-color: #27ae60 !important; color: white !important; border-color: #219653 !important; }
+        
+        .footer { text-align: center; margin-top: 10px; font-size: 9px; color: #7f8c8d; padding: 5px; border-top: 1px solid #bdc3c7; } 
+        
+        /* عناصر التحكم */
+        .controls-print { text-align: center; margin: 20px auto; padding: 15px; background: #f8f9fa; border-radius: 8px; max-width: 600px; box-shadow: 0 2px 5px rgba(0,0,0,0.1); } 
+        .control-group-print { margin-bottom: 15px; } 
+        .control-label-print { font-weight: bold; margin-right: 10px; color: #2c3e50; } 
+        .control-input-print { padding: 5px; border: 1px solid #bdc3c7; border-radius: 4px; text-align: center; width: 60px; } 
+        
+        /* تنسيق النموذج المظلل */
+        .answer-key-note {
+            background: #fff3cd;
+            border: 1px solid #ffeaa7;
+            color: #856404;
+            padding: 10px;
+            border-radius: 5px;
+            text-align: center;
+            margin: 10px 0;
+            font-weight: bold;
+        }
+
+        .answer-key-mode .student-id-circle,
+        .answer-key-mode .mcq-circle,
+        .answer-key-mode .tf-circle {
+            cursor: not-allowed;
+        }
+
+        .answer-key-mode .student-id-circle:hover,
+        .answer-key-mode .mcq-circle:hover,
+        .answer-key-mode .tf-circle:hover {
+            background-color: transparent;
+        }
+
+        .no-exam-message {
+            text-align: center;
+            padding: 40px;
+            background: #f8f9fa;
+            border-radius: 10px;
+            margin: 20px 0;
+        }
+
+        .model-status {
+            padding: 15px;
+            border-radius: 8px;
+            text-align: center;
+            margin: 10px 0;
+            font-weight: bold;
+        }
+
+        .status-success {
+            background: #d4edda;
+            color: #155724;
+            border: 1px solid #c3e6cb;
+        }
+
+        .status-warning {
+            background: #fff3cd;
+            color: #856404;
+            border: 1px solid #ffeaa7;
+        }
+
+        .status-error {
+            background: #f8d7da;
+            color: #721c24;
+            border: 1px solid #f5c6cb;
+        }
+
+        /* أنماط الطباعة المحسنة */
+        @media print {
+            * {
+                margin: 0 !important;
+                padding: 0 !important;
+                box-sizing: border-box !important;
+            }
+            
+            body {
+                width: 21cm !important;
+                height: 29.7cm !important;
+                margin: 0 !important;
+                padding: 0 !important;
+                background: white !important;
+                font-size: 12px !important;
+                line-height: 1.2 !important;
+                direction: rtl !important;
+            }
+            
+            .main-nav, .controls, .no-print,
+            .header, .header h1, .header p,
+            .preview-header, .btn-small,
+            .controls-print, .action-buttons {
+                display: none !important;
+            }
+            
+            .exam-preview {
+                box-shadow: none !important;
+                border: none !important;
+                padding: 0 !important;
+                margin: 0 !important;
+                width: 100% !important;
+                height: 100% !important;
+            }
+            
+            .page-container {
+                width: 18.5cm !important;
+                height: 13cm !important;
+                margin: 0 auto !important;
+                padding: 12px !important;
+                border: 2px solid #000 !important;
+                box-sizing: border-box !important;
+                position: relative !important;
+                background: white !important;
+                page-break-after: always !important;
+                page-break-inside: avoid !important;
+            }
+            
+            /* التأكد من أن المحتوى يبقى في صفحة واحدة */
+            .main-grid {
+                display: grid !important;
+                grid-template-columns: auto 1fr !important;
+                gap: 8px !important;
+                height: 9cm !important;
+            }
+            
+            .student-id-section, .answers-section {
+                height: 100% !important;
+                overflow: hidden !important;
+            }
+            
+            /* تحسين حجم الخطوط للطباعة */
+            .main-title {
+                font-size: 16px !important;
+                margin-bottom: 5px !important;
+            }
+            
+            .personal-info {
+                padding: 6px !important;
+                margin-bottom: 8px !important;
+                gap: 8px !important;
+            }
+            
+            .info-label {
+                font-size: 10px !important;
+            }
+            
+            .info-input {
+                padding: 3px !important;
+                font-size: 11px !important;
+            }
+            
+            /* تحسين أحجام الدوائر والأرقام */
+            .student-id-circle, .mcq-circle, .tf-circle {
+                width: 16px !important;
+                height: 16px !important;
+                font-size: 9px !important;
+                border-width: 1px !important;
+            }
+            
+            .student-number {
+                width: 14px !important;
+                height: 16px !important;
+                font-size: 9px !important;
+            }
+            
+            .mcq-number, .tf-number {
+                font-size: 9px !important;
+                min-width: 14px !important;
+            }
+            
+            .column-header {
+                font-size: 9px !important;
+                margin-bottom: 4px !important;
+            }
+            
+            /* تقليل المسافات بين العناصر */
+            .mcq-column, .tf-column {
+                gap: 4px !important;
+            }
+            
+            .mcq-item, .tf-item {
+                gap: 4px !important;
+                padding: 1px !important;
+            }
+            
+            .mcq-circles {
+                gap: 4px !important;
+            }
+            
+            .tf-circles {
+                gap: 8px !important;
+            }
+            
+            .student-circles-grid {
+                gap: 4px !important;
+            }
+            
+            .student-circle-column {
+                gap: 3px !important;
+            }
+            
+            .student-numbers {
+                gap: 5.5px !important;
+            }
+            
+            /* تحسين الهيدر */
+            .student-id-header, .answers-header {
+                font-size: 12px !important;
+                margin-bottom: 5px !important;
+                padding-bottom: 3px !important;
+            }
+            
+            .write-section {
+                font-size: 10px !important;
+                padding: 4px !important;
+                margin-bottom: 6px !important;
+            }
+            
+            .write-line {
+                height: 14px !important;
+                margin: 3px 0 !important;
+            }
+            
+            .footer {
+                font-size: 8px !important;
+                margin-top: 6px !important;
+                padding-top: 3px !important;
+            }
+            
+            /* منع تقسيم العناصر بين الصفحات */
+            .student-id-section, .answers-section,
+            .student-id-container, .answers-grid,
+            .questions-column, .mcq-column, .tf-column {
+                page-break-inside: avoid !important;
+                break-inside: avoid !important;
+            }
+            
+            .mcq-item, .tf-item {
+                page-break-inside: avoid !important;
+                break-inside: avoid !important;
+            }
+        }
+
+        /* تحسين العرض على الشاشة */
+        @media screen {
+            .page-container {
+                max-width: 18.5cm;
+                margin: 0 auto;
+                box-shadow: 0 0 20px rgba(0,0,0,0.1);
+            }
+            
+            /* تأكد من أن المحتوى يتناسب مع الشاشة */
+            .exam-preview {
+                overflow-x: auto;
+            }
+            
+            /* تحجيم تلقائي للشاشات الصغيرة */
+            @media (max-width: 1024px) {
+                .page-container {
+                    transform: scale(0.95);
+                    transform-origin: top center;
+                }
+            }
+            
+            @media (max-width: 768px) {
+                .page-container {
+                    transform: scale(0.85);
+                }
+                
+                .main-grid {
+                    grid-template-columns: 1fr;
+                    gap: 15px;
+                }
+                
+                .answers-grid {
+                    grid-template-columns: 1fr;
+                }
+            }
+        }
+
+        /* حالة معاينة الطباعة */
+        body.print-preview {
+            background: #f0f0f0 !important;
+            padding: 20px !important;
+        }
+
+        body.print-preview .page-container {
+            box-shadow: 0 0 30px rgba(0,0,0,0.2) !important;
+            margin: 20px auto !important;
+        }
+
+        @media (max-width: 768px) {
+            .main-nav {
+                flex-direction: column;
+                align-items: center;
+            }
+            
+            .form-row {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+            
+            .action-buttons {
+                flex-direction: column;
+            }
+            
+            .answers-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <nav class="main-nav">
+        <a href="index.html">🏠 الرئيسية</a>
+        <a href="create-exam.html">📝 إنشاء اختبار</a>
+        <a href="student-answer-sheet.html" class="nav-active">📄 نماذج الإجابة</a>
+        <a href="auto-grading.html">📱 التصحيح الآلي</a>
+        <a href="question-bank.html">📚 بنك الأسئلة</a>
+    </nav>
+    
+    <div class="container">
+        <div class="header">
+            <h1>نماذج الإجابة</h1>
+            <p>أنشئ نماذج إجابة فارغة للطلاب أو نماذج مظللة للإجابة الصحيحة</p>
+        </div>
+
+        <div class="controls">
+            <h2>إعدادات نماذج الإجابة</h2>
+            
+            <!-- قسم حالة النموذج -->
+            <div class="control-group">
+                <h3>حالة النموذج</h3>
+                <div id="modelStatus" class="model-status status-warning">
+                    <span id="statusText">⚠️ جاري تحميل بيانات النموذج...</span>
+                </div>
+            </div>
+            
+            <div class="control-group">
+                <div class="form-row">
+                    <label for="examTitle">عنوان الاختبار:</label>
+                    <input type="text" id="examTitle" value="اختبار كيمياء - الفصل الدراسي الأول" readonly>
+                </div>
+                
+                <div class="form-row">
+                    <label for="sheetType">نوع النموذج:</label>
+                    <select id="sheetType" onchange="toggleSheetType()">
+                        <option value="student">نموذج الطالب (فارغ)</option>
+                        <option value="answer_key">نموذج الإجابة المظلل</option>
+                    </select>
+                </div>
+            </div>
+
+            <div class="control-group">
+                <h3>توزيع الأسئلة</h3>
+                <div class="form-row">
+                    <label for="mcqCount">أسئلة اختيار من متعدد:</label>
+                    <input type="number" id="mcqCount" min="0" max="40" value="0" readonly style="background: #f0f0f0;">
+                </div>
+                <div class="form-row">
+                    <label for="tfCount">أسئلة صح وخطأ:</label>
+                    <input type="number" id="tfCount" min="0" max="40" value="0" readonly style="background: #f0f0f0;">
+                </div>
+                <div class="form-row">
+                    <label for="totalQuestions">العدد الكلي للأسئلة:</label>
+                    <input type="number" id="totalQuestions" min="1" max="80" value="0" readonly style="background: #f0f0f0;">
+                </div>
+            </div>
+
+            <div class="answer-key-note no-print">
+                💡 <strong>نموذج الإجابة المظلل</strong> يستخدم للتصحيح الآلي - اطبع هذا النموذج وصفحه بكاميرا الجوال لمعايرة النظام
+            </div>
+
+            <div class="action-buttons">
+                <button class="btn btn-primary" onclick="generateCompleteForm()">إنشاء نموذج الإجابة</button>
+                <button class="btn btn-secondary" onclick="printPreview()">👁️ معاينة الطباعة</button>
+                <button class="btn btn-secondary" onclick="window.print()">🖨️ طباعة النموذج</button>
+                <button class="btn btn-success" onclick="generateAnswerKey()">🔑 إنشاء مفتاح الإجابة</button>
+                <button class="btn btn-warning" onclick="clearAllSelections()">🗑️ مسح التحديدات</button>
+                <button class="btn btn-info" onclick="goToAutoGrading()">📱 التصحيح الآلي</button>
+            </div>
+        </div>
+
+        <div id="answerSheetPreview" class="exam-preview">
+            <div class="preview-header">
+                <h2>نموذج إجابة الطالب</h2>
+                <button class="btn btn-small" onclick="closeAnswerSheetPreview()">إغلاق المعاينة</button>
+            </div>
+            <div id="answerSheetContent">
+                <!-- سيتم إدراج نموذج الإجابة هنا -->
+            </div>
+        </div>
+
+        <div id="answerKeySection" class="exam-preview hidden">
+            <div class="preview-header">
+                <h2>مفتاح الإجابة الصحيح</h2>
+                <button class="btn btn-small" onclick="closeAnswerKey()">إغلاق</button>
+            </div>
+            <div id="answerKeyContent"></div>
+        </div>
+    </div>
+
+    <script>
+        // متغيرات التتبع
+        let selectedStudentId = {};
+        let selectedAnswers = {
+            mcq: {},
+            tf: {}
+        };
+        let currentSheetType = 'student';
+        let currentExamData = null;
+
+        // دالة محسنة لتحميل بيانات الاختبار
+        function loadExamData() {
+            console.log('🔍 جاري تحميل بيانات النموذج...');
+            
+            const savedData = localStorage.getItem('currentExamData');
+            console.log('📦 البيانات الخام من localStorage:', savedData);
+            
+            if (savedData) {
+                try {
+                    const examData = JSON.parse(savedData);
+                    console.log('✅ تم تحميل بيانات النموذج بنجاح:', examData);
+                    
+                    // التحقق من صحة البيانات
+                    if (!examData.multipleChoice && !examData.trueFalse) {
+                        throw new Error('البيانات لا تحتوي على أسئلة');
+                    }
+                    
+                    currentExamData = examData;
+                    updateModelStatus();
+                    return examData;
+                    
+                } catch (error) {
+                    console.error('❌ خطأ في تحميل بيانات النموذج:', error);
+                    updateModelStatus();
+                    return null;
+                }
+            } else {
+                console.log('❌ لا توجد بيانات محفوظة');
+                updateModelStatus();
+                return null;
+            }
+        }
+
+        // دالة تحديث حالة النموذج
+        function updateModelStatus() {
+            const statusElement = document.getElementById('statusText');
+            const statusContainer = document.getElementById('modelStatus');
+            const examData = localStorage.getItem('currentExamData');
+            
+            if (examData) {
+                try {
+                    const parsed = JSON.parse(examData);
+                    const mcqCount = parsed.multipleChoice ? parsed.multipleChoice.length : 0;
+                    const tfCount = parsed.trueFalse ? parsed.trueFalse.length : 0;
+                    
+                    statusElement.innerHTML = `✅ يوجد نموذج محفوظ (${mcqCount} متعدد + ${tfCount} صح وخطأ)`;
+                    statusContainer.className = 'model-status status-success';
+                    
+                    // تحديث الحقول
+                    document.getElementById('mcqCount').value = mcqCount;
+                    document.getElementById('tfCount').value = tfCount;
+                    document.getElementById('totalQuestions').value = mcqCount + tfCount;
+                    document.getElementById('examTitle').value = parsed.examTitle || 'اختبار';
+                    
+                } catch (e) {
+                    statusElement.innerHTML = '❌ بيانات النموذج تالفة';
+                    statusContainer.className = 'model-status status-error';
+                }
+            } else {
+                statusElement.innerHTML = '⚠️ لم يتم إنشاء نموذج بعد';
+                statusContainer.className = 'model-status status-warning';
+            }
+        }
+
+        // دالة لفحص وتصحيح بيانات الأسئلة
+        function validateAndFixQuestions() {
+            const examData = loadExamData();
+            if (!examData) return;
+
+            console.log('🔍 فحص بيانات الأسئلة...');
+
+            // فحص أسئلة الصح والخطأ
+            if (examData.trueFalse) {
+                examData.trueFalse.forEach((question, index) => {
+                    console.log(`سؤال ${index + 1}:`, question);
+                    
+                    // التأكد من أن الإجابة الصحيحة هي 0 أو 1
+                    if (question.correctAnswer !== 0 && question.correctAnswer !== 1) {
+                        console.warn(`⚠️ إجابة غير صحيحة لسؤال ${index + 1}: ${question.correctAnswer}`);
+                    }
+                });
+            }
+        }
+
+        // تحسين دالة عرض رسالة عدم وجود نموذج
+        function showNoExamMessage() {
+            const messageHTML = `
+                <div class="no-exam-message">
+                    <div style="font-size: 48px; margin-bottom: 20px;">📝</div>
+                    <h3 style="color: #e74c3c;">لم يتم إنشاء اختبار بعد</h3>
+                    <p style="color: #7f8c8d; margin-bottom: 10px;">لا يوجد نموذج محفوظ في النظام</p>
+                    <p style="color: #95a5a6; font-size: 14px; margin-bottom: 20px;">يرجى الرجوع إلى صفحة إنشاء الاختبار أولاً</p>
+                    <button onclick="goToCreateExam()" class="btn btn-primary" style="padding: 12px 24px; margin: 5px;">
+                        ➡️ انتقل إلى إنشاء الاختبار
+                    </button>
+                    <button onclick="checkLocalStorage()" class="btn btn-info" style="padding: 12px 24px; margin: 5px;">
+                        🔍 فحص بيانات النظام
+                    </button>
+                </div>
+            `;
+            document.getElementById('answerSheetContent').innerHTML = messageHTML;
+            document.getElementById('answerSheetPreview').classList.remove('hidden');
+        }
+
+        // إضافة دالة فحص localStorage للمساعدة في التشخيص
+        function checkLocalStorage() {
+            const examData = localStorage.getItem('currentExamData');
+            const allKeys = Object.keys(localStorage);
+            
+            let message = '🔍 فحص بيانات النظام:\n\n';
+            message += `- المفاتيح في localStorage: ${allKeys.join(', ')}\n`;
+            
+            if (examData) {
+                try {
+                    const parsed = JSON.parse(examData);
+                    message += `- يوجد نموذج محفوظ:\n`;
+                    message += `  * العنوان: ${parsed.examTitle || 'غير محدد'}\n`;
+                    message += `  * اختيار من متعدد: ${parsed.multipleChoice ? parsed.multipleChoice.length : 0} سؤال\n`;
+                    message += `  * صح وخطأ: ${parsed.trueFalse ? parsed.trueFalse.length : 0} سؤال\n`;
+                    message += `  * وقت الإنشاء: ${parsed.generatedAt || 'غير معروف'}\n`;
+                    
+                    // عرض تفاصيل أسئلة الصح والخطأ
+                    if (parsed.trueFalse) {
+                        message += `  * تفاصيل أسئلة الصح والخطأ:\n`;
+                        parsed.trueFalse.forEach((q, index) => {
+                            message += `    - سؤال ${index + 1}: ${q.question} → الإجابة: ${q.correctAnswer === 0 ? 'صح' : 'خطأ'}\n`;
+                        });
+                    }
+                } catch (e) {
+                    message += `- بيانات النموذج تالفة: ${e.message}\n`;
+                }
+            } else {
+                message += `- لا يوجد نموذج محفوظ\n`;
+            }
+            
+            alert(message);
+        }
+
+        function updateTotalQuestions() {
+            const examData = loadExamData();
+            if (examData) {
+                const mcqCount = examData.multipleChoice ? examData.multipleChoice.length : 0;
+                const tfCount = examData.trueFalse ? examData.trueFalse.length : 0;
+                
+                document.getElementById('mcqCount').value = mcqCount;
+                document.getElementById('tfCount').value = tfCount;
+                document.getElementById('totalQuestions').value = mcqCount + tfCount;
+                document.getElementById('examTitle').value = examData.examTitle || 'اختبار';
+            } else {
+                document.getElementById('mcqCount').value = 0;
+                document.getElementById('tfCount').value = 0;
+                document.getElementById('totalQuestions').value = 0;
+                document.getElementById('examTitle').value = 'اختبار';
+            }
+        }
+
+        function toggleSheetType() {
+            currentSheetType = document.getElementById('sheetType').value;
+            generateCompleteForm();
+        }
+
+        // دالة لضبط عدد الأسئلة في كل عمود بناءً على المساحة المتاحة
+        function adjustQuestionsLayout() {
+            const examData = loadExamData();
+            if (!examData) return { mcqColumns: 2, tfColumns: 2 };
+            
+            const mcqCount = examData.multipleChoice ? examData.multipleChoice.length : 0;
+            const tfCount = examData.trueFalse ? examData.trueFalse.length : 0;
+            
+            // حساب عدد الأعمدة المثالي بناءً على عدد الأسئلة
+            const maxQuestionsPerColumn = 15; // أقصى عدد أسئلة في العمود الواحد
+            
+            return {
+                mcqColumns: Math.min(2, Math.ceil(mcqCount / maxQuestionsPerColumn)),
+                tfColumns: Math.min(2, Math.ceil(tfCount / maxQuestionsPerColumn))
+            };
+        }
+
+        function generateCompleteForm() {
+            const examData = loadExamData();
+            console.log('📊 بيانات الاختبار المستخدمة:', examData);
+            
+            if (!examData) {
+                showNoExamMessage();
+                return;
+            }
+
+            const mcqCount = examData.multipleChoice ? examData.multipleChoice.length : 0;
+            const tfCount = examData.trueFalse ? examData.trueFalse.length : 0;
+            const examTitle = examData.examTitle || 'اختبار';
+            
+            if (mcqCount === 0 && tfCount === 0) {
+                alert('⚠️ لا توجد أسئلة في الاختبار! يرجى إنشاء اختبار يحتوي على أسئلة.');
+                showNoExamMessage();
+                return;
+            }
+
+            const isAnswerKey = currentSheetType === 'answer_key';
+            const sheetTitle = isAnswerKey ? `نموذج الإجابة المظلل - ${examTitle}` : `نموذج الإجابة - ${examTitle}`;
+
+            const sheetHTML = `
+                <div class="page-container ${isAnswerKey ? 'answer-key-mode' : ''}">
+                    <div class="alignment-markers">
+                        <div class="alignment-marker marker-tl"></div>
+                        <div class="alignment-marker marker-tr"></div>
+                        <div class="alignment-marker marker-bl"></div>
+                        <div class="alignment-marker marker-br"></div>
+                    </div>
+                    <div class="main-header">
+                        <div class="main-title">${sheetTitle}</div>
+                        ${isAnswerKey ? '<div style="color: #e74c3c; font-size: 14px; margin-top: 5px;">⚠️ نموذج الإجابة الصحيحة - للتصحيح الآلي فقط</div>' : ''}
+                    </div>
+                    <div class="personal-info">
+                        <div class="info-item">
+                            <div class="info-label">الاسم</div>
+                            <div class="info-input name-input">&nbsp;</div>
+                        </div>
+                        <div class="info-item">
+                            <div class="info-label">الشعبة</div>
+                            <div class="info-input">&nbsp;</div>
+                        </div>
+                        <div class="info-item">
+                            <div class="info-label">رقم الطالب</div>
+                            <div class="info-input">&nbsp;</div>
+                        </div>
+                    </div>
+                    <div class="main-grid">
+                        <div class="student-id-section">
+                            <div class="student-id-header">اختر رقم الطالب</div>
+                                                       <div class="write-section">
+                                اكتب الرقم بالأرقام ثم ظلل الدوائر المناسبة
+                                <div class="write-line"></div>
+                                <div class="write-line"></div>
+                            </div>
+                            <div class="student-id-container">
+                                <div class="student-numbers">
+                                    ${Array.from({length: 10}, (_, i) => 
+                                        `<div class="student-number">${i}</div>`
+                                    ).join('')}
+                                </div>
+                                <div class="student-circles-grid">
+                                    ${Array.from({length: 3}, (_, col) => 
+                                        `<div class="student-circle-column">
+                                            ${Array.from({length: 4}, (_, row) => {
+                                                const num = col * 4 + row;
+                                                return `<div class="student-id-circle" 
+                                                    onclick="selectStudentId(${col}, ${row}, ${num})"
+                                                    id="studentId-${col}-${row}">${num}</div>`;
+                                            }).join('')}
+                                        </div>`
+                                    ).join('')}
+                                </div>
+                            </div>
+                        </div>
+                        <div class="answers-section">
+                            <div class="answers-header">اختر الإجابة الصحيحة</div>
+                            <div class="answers-grid">
+                                ${generateQuestionsColumns(examData, isAnswerKey)}
+                            </div>
+                        </div>
+                    </div>
+                    <div class="footer">
+                        نظام KEM للتصحيح الآلي - يمنع نسخ أو توزيع هذا النموذج دون إذن
+                    </div>
+                </div>
+            `;
+
+            document.getElementById('answerSheetContent').innerHTML = sheetHTML;
+            document.getElementById('answerSheetPreview').classList.remove('hidden');
+            
+            if (isAnswerKey) {
+                generateAnswerKeyPreview(examData);
+            }
+        }
+
+        function generateQuestionsColumns(examData, isAnswerKey) {
+            const mcqCount = examData.multipleChoice ? examData.multipleChoice.length : 0;
+            const tfCount = examData.trueFalse ? examData.trueFalse.length : 0;
+            
+            let html = '';
+            
+            // أسئلة الاختيار من متعدد
+            if (mcqCount > 0) {
+                const columns = Math.min(2, Math.ceil(mcqCount / 15));
+                const questionsPerColumn = Math.ceil(mcqCount / columns);
+                
+                for (let col = 0; col < columns; col++) {
+                    const startQuestion = col * questionsPerColumn;
+                    const endQuestion = Math.min(startQuestion + questionsPerColumn, mcqCount);
+                    
+                    html += `
+                        <div class="questions-column">
+                            <div class="column-header">أسئلة الاختيار من متعدد</div>
+                            <div class="mcq-column">
+                                ${Array.from({length: endQuestion - startQuestion}, (_, i) => {
+                                    const questionNum = startQuestion + i + 1;
+                                    return `
+                                        <div class="mcq-item">
+                                            <div class="mcq-number">${questionNum}</div>
+                                            <div class="mcq-circles">
+                                                ${['أ', 'ب', 'ج', 'د'].map((letter, index) => {
+                                                    const isCorrect = isAnswerKey && 
+                                                        examData.multipleChoice[startQuestion + i]?.correctAnswer === index;
+                                                    return `
+                                                        <div class="mcq-circle ${isCorrect ? 'correct-answer' : ''}" 
+                                                            onclick="selectMcqAnswer(${questionNum - 1}, ${index})"
+                                                            id="mcq-${questionNum - 1}-${index}">${letter}</div>
+                                                    `;
+                                                }).join('')}
+                                            </div>
+                                        </div>
+                                    `;
+                                }).join('')}
+                            </div>
+                        </div>
+                    `;
+                }
+            }
+            
+            // أسئلة الصح والخطأ
+            if (tfCount > 0) {
+                const columns = Math.min(2, Math.ceil(tfCount / 15));
+                const questionsPerColumn = Math.ceil(tfCount / columns);
+                
+                for (let col = 0; col < columns; col++) {
+                    const startQuestion = col * questionsPerColumn;
+                    const endQuestion = Math.min(startQuestion + questionsPerColumn, tfCount);
+                    
+                    html += `
+                        <div class="questions-column">
+                            <div class="column-header">أسئلة الصح والخطأ</div>
+                            <div class="tf-column">
+                                ${Array.from({length: endQuestion - startQuestion}, (_, i) => {
+                                    const questionNum = startQuestion + i + 1;
+                                    const globalIndex = mcqCount + questionNum - 1;
+                                    const correctAnswer = isAnswerKey ? 
+                                        examData.trueFalse[startQuestion + i]?.correctAnswer : null;
+                                    
+                                    return `
+                                        <div class="tf-item">
+                                            <div class="tf-number">${questionNum + mcqCount}</div>
+                                            <div class="tf-circles">
+                                                <div class="tf-circle ${correctAnswer === 0 ? 'correct-answer' : ''}" 
+                                                    onclick="selectTfAnswer(${globalIndex}, 0)"
+                                                    id="tf-${globalIndex}-0">✓</div>
+                                                <div class="tf-circle ${correctAnswer === 1 ? 'correct-answer' : ''}" 
+                                                    onclick="selectTfAnswer(${globalIndex}, 1)"
+                                                    id="tf-${globalIndex}-1">✗</div>
+                                            </div>
+                                        </div>
+                                    `;
+                                }).join('')}
+                            </div>
+                        </div>
+                    `;
+                }
+            }
+            
+            return html;
+        }
+
+        function selectStudentId(col, row, num) {
+            if (currentSheetType === 'answer_key') return;
+            
+            const circle = document.getElementById(`studentId-${col}-${row}`);
+            const isSelected = circle.classList.contains('selected');
+            
+            // إلغاء تحديد جميع الدوائر في نفس العمود
+            for (let r = 0; r < 4; r++) {
+                const otherCircle = document.getElementById(`studentId-${col}-${r}`);
+                if (otherCircle) {
+                    otherCircle.classList.remove('selected');
+                }
+            }
+            
+            // تحديد الدائرة الحالية إذا لم تكن محددة
+            if (!isSelected) {
+                circle.classList.add('selected');
+                selectedStudentId[col] = num;
+            } else {
+                delete selectedStudentId[col];
+            }
+            
+            console.log('رقم الطالب المحدد:', selectedStudentId);
+        }
+
+        function selectMcqAnswer(questionIndex, answerIndex) {
+            if (currentSheetType === 'answer_key') return;
+            
+            const circles = document.querySelectorAll(`[id^="mcq-${questionIndex}-"]`);
+            circles.forEach(circle => circle.classList.remove('selected'));
+            
+            const selectedCircle = document.getElementById(`mcq-${questionIndex}-${answerIndex}`);
+            selectedCircle.classList.add('selected');
+            
+            selectedAnswers.mcq[questionIndex] = answerIndex;
+            console.log('إجابات الاختيار من متعدد:', selectedAnswers.mcq);
+        }
+
+        function selectTfAnswer(questionIndex, answerIndex) {
+            if (currentSheetType === 'answer_key') return;
+            
+            const circles = document.querySelectorAll(`[id^="tf-${questionIndex}-"]`);
+            circles.forEach(circle => circle.classList.remove('selected'));
+            
+            const selectedCircle = document.getElementById(`tf-${questionIndex}-${answerIndex}`);
+            selectedCircle.classList.add('selected');
+            
+            selectedAnswers.tf[questionIndex] = answerIndex;
+            console.log('إجابات الصح والخطأ:', selectedAnswers.tf);
+        }
+
+        function generateAnswerKey() {
+            const examData = loadExamData();
+            if (!examData) {
+                alert('⚠️ لا يوجد نموذج محفوظ! يرجى إنشاء اختبار أولاً.');
+                return;
+            }
+
+            currentSheetType = 'answer_key';
+            document.getElementById('sheetType').value = 'answer_key';
+            generateCompleteForm();
+            
+            // عرض قسم مفتاح الإجابة
+            document.getElementById('answerKeySection').classList.remove('hidden');
+        }
+
+        function generateAnswerKeyPreview(examData) {
+            let answerKeyHTML = '<div class="answer-key-summary">';
+            
+            // إضافة أسئلة الاختيار من متعدد
+            if (examData.multipleChoice) {
+                answerKeyHTML += '<h3>أسئلة الاختيار من متعدد:</h3>';
+                examData.multipleChoice.forEach((question, index) => {
+                    const answers = ['أ', 'ب', 'ج', 'د'];
+                    answerKeyHTML += `
+                        <div class="answer-key-item">
+                            <strong>${index + 1}. ${question.question}</strong><br>
+                            الإجابة الصحيحة: <span style="color: #27ae60; font-weight: bold;">${answers[question.correctAnswer]} (${question.correctAnswer + 1})</span>
+                        </div>
+                    `;
+                });
+            }
+            
+            // إضافة أسئلة الصح والخطأ
+            if (examData.trueFalse) {
+                answerKeyHTML += '<h3>أسئلة الصح والخطأ:</h3>';
+                examData.trueFalse.forEach((question, index) => {
+                    const answerText = question.correctAnswer === 0 ? 'صح ✓' : 'خطأ ✗';
+                    answerKeyHTML += `
+                        <div class="answer-key-item">
+                            <strong>${index + 1}. ${question.question}</strong><br>
+                            الإجابة الصحيحة: <span style="color: #27ae60; font-weight: bold;">${answerText}</span>
+                        </div>
+                    `;
+                });
+            }
+            
+            answerKeyHTML += '</div>';
+            document.getElementById('answerKeyContent').innerHTML = answerKeyHTML;
+        }
+
+        function clearAllSelections() {
+            selectedStudentId = {};
+            selectedAnswers = { mcq: {}, tf: {} };
+            
+            // إزالة التحديد من جميع الدوائر
+            document.querySelectorAll('.student-id-circle, .mcq-circle, .tf-circle').forEach(circle => {
+                circle.classList.remove('selected');
+            });
+            
+            console.log('تم مسح جميع التحديدات');
+            alert('✅ تم مسح جميع التحديدات بنجاح');
+        }
+
+        function closeAnswerSheetPreview() {
+            document.getElementById('answerSheetPreview').classList.add('hidden');
+        }
+
+        function closeAnswerKey() {
+            document.getElementById('answerKeySection').classList.add('hidden');
+        }
+
+        function printPreview() {
+            // إضافة كلاس للمعاينة قبل الطباعة
+            document.body.classList.add('print-preview');
+            
+            // فتح نافذة الطباعة
+            window.print();
+            
+            // إزالة كلاس المعاينة بعد الطباعة
+            setTimeout(() => {
+                document.body.classList.remove('print-preview');
+            }, 1000);
+        }
+
+        function goToAutoGrading() {
+            window.location.href = 'auto-grading.html';
+        }
+
+        function goToCreateExam() {
+            window.location.href = 'create-exam.html';
+        }
+
+        // تهيئة الصفحة عند التحميل
+        document.addEventListener('DOMContentLoaded', function() {
+            console.log('🚀 تهيئة صفحة نماذج الإجابة...');
+            
+            // تحميل بيانات الاختبار
+            const examData = loadExamData();
+            
+            // تحديث حالة النموذج
+            updateModelStatus();
+            
+            // فحص وتصحيح بيانات الأسئلة
+            validateAndFixQuestions();
+            
+            // تحديث العدد الإجمالي للأسئلة
+            updateTotalQuestions();
+            
+            // إنشاء نموذج افتراضي إذا كانت البيانات موجودة
+            if (examData) {
+                setTimeout(() => {
+                    generateCompleteForm();
+                }, 500);
+            }
+            
+            console.log('✅ تم تهيئة صفحة نماذج الإجابة بنجاح');
+        });
+
+        // تحسينات إضافية للطباعة
+        window.addEventListener('beforeprint', function() {
+            console.log('🖨️ التحضير للطباعة...');
+            // إضافة أي تحضيرات إضافية قبل الطباعة هنا
+        });
+
+        window.addEventListener('afterprint', function() {
+            console.log('✅ انتهت عملية الطباعة');
+            document.body.classList.remove('print-preview');
+        });
+
+        // تحسينات للأجهزة المحمولة
+        function handleMobileView() {
+            if (window.innerWidth <= 768) {
+                document.body.classList.add('mobile-view');
+            } else {
+                document.body.classList.remove('mobile-view');
+            }
+        }
+
+        window.addEventListener('resize', handleMobileView);
+        handleMobileView();
+    </script>
+</body>
+</html>

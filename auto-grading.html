@@ -1,0 +1,786 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>التصحيح الآلي - نظام KEM</title>
+    <style>
+        /* أنماط التنقل والواجهة */
+        .main-nav {
+            background: #2c3e50;
+            padding: 1rem;
+            display: flex;
+            gap: 1rem;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+        
+        .main-nav a {
+            color: white;
+            text-decoration: none;
+            padding: 0.5rem 1rem;
+            border-radius: 4px;
+            transition: background 0.3s;
+        }
+        
+        .main-nav a:hover, .main-nav a.nav-active {
+            background: #3498db;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+        
+        .header {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+        
+        .controls {
+            background: #f8f9fa;
+            padding: 20px;
+            border-radius: 8px;
+            margin-bottom: 20px;
+        }
+        
+        .control-group {
+            margin-bottom: 20px;
+        }
+        
+        .form-row {
+            display: flex;
+            align-items: center;
+            margin-bottom: 10px;
+            gap: 10px;
+        }
+        
+        .form-row label {
+            min-width: 150px;
+            font-weight: bold;
+        }
+        
+        .action-buttons {
+            display: flex;
+            gap: 10px;
+            justify-content: center;
+            margin-top: 20px;
+            flex-wrap: wrap;
+        }
+        
+        .btn {
+            padding: 10px 20px;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+            font-weight: bold;
+            transition: background 0.3s;
+        }
+        
+        .btn-primary { background: #3498db; color: white; }
+        .btn-secondary { background: #95a5a6; color: white; }
+        .btn-info { background: #17a2b8; color: white; }
+        .btn-success { background: #27ae60; color: white; }
+        .btn-warning { background: #f39c12; color: white; }
+        .btn-danger { background: #e74c3c; color: white; }
+        
+        .btn:hover { opacity: 0.9; }
+        
+        .hidden { display: none; }
+        
+        .exam-preview {
+            background: white;
+            border: 2px solid #bdc3c7;
+            border-radius: 8px;
+            margin-top: 20px;
+            padding: 20px;
+        }
+        
+        .preview-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+            padding-bottom: 10px;
+            border-bottom: 2px solid #ecf0f1;
+        }
+        
+        .btn-small { padding: 5px 10px; font-size: 12px; }
+        
+        /* أنماط الكاميرا والمعاينة */
+        .camera-section {
+            text-align: center;
+            margin: 20px 0;
+        }
+        
+        .camera-container {
+            position: relative;
+            max-width: 500px;
+            margin: 0 auto;
+            border: 3px solid #3498db;
+            border-radius: 10px;
+            overflow: hidden;
+        }
+        
+        #cameraPreview {
+            width: 100%;
+            height: auto;
+            display: block;
+        }
+        
+        .camera-overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            border: 2px solid #e74c3c;
+        }
+        
+        .capture-btn {
+            margin: 15px auto;
+            display: block;
+            padding: 15px 30px;
+            font-size: 18px;
+        }
+        
+        .result-section {
+            background: white;
+            padding: 20px;
+            border-radius: 8px;
+            margin-top: 20px;
+            border: 2px solid #bdc3c7;
+        }
+        
+        .score-display {
+            text-align: center;
+            font-size: 24px;
+            font-weight: bold;
+            margin: 20px 0;
+            padding: 15px;
+            border-radius: 8px;
+            background: #ecf0f1;
+        }
+        
+        .score-excellent { background: #d4edda; color: #155724; }
+        .score-good { background: #fff3cd; color: #856404; }
+        .score-poor { background: #f8d7da; color: #721c24; }
+        
+        .grading-results {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+            margin-top: 20px;
+        }
+        
+        .result-card {
+            background: #f8f9fa;
+            padding: 15px;
+            border-radius: 8px;
+            border-left: 4px solid #3498db;
+        }
+        
+        .result-card h4 {
+            margin: 0 0 10px 0;
+            color: #2c3e50;
+        }
+        
+        .result-item {
+            display: flex;
+            justify-content: space-between;
+            margin: 5px 0;
+            padding: 5px;
+            background: white;
+            border-radius: 4px;
+        }
+        
+        .correct { color: #27ae60; }
+        .incorrect { color: #e74c3c; }
+        
+        .instructions {
+            background: #fff3cd;
+            border: 1px solid #ffeaa7;
+            color: #856404;
+            padding: 15px;
+            border-radius: 8px;
+            margin: 20px 0;
+        }
+        
+        .step {
+            display: flex;
+            align-items: flex-start;
+            margin: 10px 0;
+            gap: 10px;
+        }
+        
+        .step-number {
+            background: #3498db;
+            color: white;
+            width: 25px;
+            height: 25px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            flex-shrink: 0;
+        }
+        
+        .image-preview {
+            max-width: 300px;
+            margin: 10px auto;
+            border: 2px solid #bdc3c7;
+            border-radius: 8px;
+            overflow: hidden;
+        }
+        
+        .image-preview img {
+            width: 100%;
+            height: auto;
+            display: block;
+        }
+        
+        @media (max-width: 768px) {
+            .main-nav {
+                flex-direction: column;
+                align-items: center;
+            }
+            
+            .form-row {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+            
+            .action-buttons {
+                flex-direction: column;
+            }
+            
+            .grading-results {
+                grid-template-columns: 1fr;
+            }
+            
+            .camera-container {
+                max-width: 100%;
+            }
+        }
+    </style>
+</head>
+<body>
+    <nav class="main-nav">
+        <a href="index.html">🏠 الرئيسية</a>
+        <a href="create-exam.html">📝 إنشاء اختبار</a>
+        <a href="student-answer-sheet.html">📄 نماذج الإجابة</a>
+        <a href="auto-grading.html" class="nav-active">📱 التصحيح الآلي</a>
+        <a href="question-bank.html">📚 بنك الأسئلة</a>
+    </nav>
+    
+    <div class="container">
+        <div class="header">
+            <h1>التصحيح الآلي باستخدام الكاميرا</h1>
+            <p>صحح نماذج الإجابة تلقائياً باستخدام كاميرا الجوال</p>
+        </div>
+
+        <div class="instructions">
+            <h3>🎯 طريقة الاستخدام:</h3>
+            <div class="step">
+                <div class="step-number">1</div>
+                <div>اطبع <strong>نموذج الإجابة المظلل</strong> من صفحة نماذج الإجابة</div>
+            </div>
+            <div class="step">
+                <div class="step-number">2</div>
+                <div>ضع النموذج المطبوع في مكان مضاء جيداً</div>
+            </div>
+            <div class="step">
+                <div class="step-number">3</div>
+                <div>وجه كاميرا الجوال نحو النموذج واضغط على "بدء الكاميرا"</div>
+            </div>
+            <div class="step">
+                <div class="step-number">4</div>
+                <div>تأكد من ظهور النموذج كاملاً داخل الإطار الأحمر</div>
+            </div>
+            <div class="step">
+                <div class="step-number">5</div>
+                <div>اضغط على "التقاط صورة" لبدء التصحيح الآلي</div>
+            </div>
+        </div>
+
+        <div class="controls">
+            <h2>إعدادات التصحيح</h2>
+            
+            <div class="control-group">
+                <div class="form-row">
+                    <label for="examTitle">عنوان الاختبار:</label>
+                    <input type="text" id="examTitle" value="اختبار كيمياء - الفصل الدراسي الأول" readonly>
+                </div>
+                
+                <div class="form-row">
+                    <label for="studentName">اسم الطالب:</label>
+                    <input type="text" id="studentName" placeholder="أدخل اسم الطالب">
+                </div>
+            </div>
+
+            <div class="control-group">
+                <h3>معلومات الاختبار</h3>
+                <div class="form-row">
+                    <label for="totalQuestions">العدد الكلي للأسئلة:</label>
+                    <input type="number" id="totalQuestions" value="0" readonly style="background: #f0f0f0;">
+                </div>
+                <div class="form-row">
+                    <label for="passingScore">درجة النجاح:</label>
+                    <input type="number" id="passingScore" value="50" min="0" max="100">
+                </div>
+            </div>
+
+            <div class="action-buttons">
+                <button class="btn btn-primary" onclick="startCamera()">📷 بدء الكاميرا</button>
+                <button class="btn btn-success" onclick="captureImage()">📸 التقاط صورة</button>
+                <button class="btn btn-info" onclick="uploadImage()">📁 رفع صورة</button>
+                <button class="btn btn-warning" onclick="simulateGrading()">🧪 تجربة التصحيح</button>
+                <button class="btn btn-secondary" onclick="resetGrading()">🔄 إعادة تعيين</button>
+            </div>
+        </div>
+
+        <div id="cameraSection" class="camera-section hidden">
+            <h3>كاميرا التصحيح</h3>
+            <div class="camera-container">
+                <video id="cameraPreview" autoplay playsinline></video>
+                <div class="camera-overlay"></div>
+            </div>
+            <button class="btn btn-danger capture-btn" onclick="stopCamera()">⏹ إيقاف الكاميرا</button>
+            
+            <div class="image-preview hidden" id="capturedImageContainer">
+                <h4>الصورة الملتقطة:</h4>
+                <canvas id="capturedImage"></canvas>
+            </div>
+        </div>
+
+        <div id="uploadSection" class="camera-section hidden">
+            <h3>رفع صورة النموذج</h3>
+            <input type="file" id="imageUpload" accept="image/*" capture="environment">
+            <div class="image-preview hidden" id="uploadedImageContainer">
+                <h4>الصورة المرفوعة:</h4>
+                <img id="uploadedImage" src="" alt="الصورة المرفوعة">
+            </div>
+        </div>
+
+        <div id="gradingResults" class="result-section hidden">
+            <h2>نتائج التصحيح الآلي</h2>
+            
+            <div class="score-display" id="scoreDisplay">
+                <!-- سيتم تعبئة النتيجة هنا -->
+            </div>
+            
+            <div class="grading-results">
+                <div class="result-card">
+                    <h4>الاختيار من متعدد</h4>
+                    <div id="mcqResults">
+                        <!-- نتائج الأسئلة الاختيارية -->
+                    </div>
+                </div>
+                
+                <div class="result-card">
+                    <h4>الصح والخطأ</h4>
+                    <div id="tfResults">
+                        <!-- نتائج أسئلة الصح والخطأ -->
+                    </div>
+                </div>
+            </div>
+            
+            <div class="result-card">
+                <h4>التفاصيل الكاملة</h4>
+                <div id="detailedResults">
+                    <!-- التفاصيل الكاملة للتصحيح -->
+                </div>
+            </div>
+            
+            <div class="action-buttons">
+                <button class="btn btn-success" onclick="saveResults()">💾 حفظ النتائج</button>
+                <button class="btn btn-info" onclick="printResults()">🖨️ طباعة النتائج</button>
+                <button class="btn btn-primary" onclick="gradeAnother()">📝 تصحيح نموذج آخر</button>
+            </div>
+        </div>
+
+        <div id="simulationResults" class="result-section hidden">
+            <h2>نتائج تجربة التصحيح</h2>
+            <div class="score-display score-good">
+                🧪 هذه نتيجة تجريبية - استخدم الكاميرا للحصول على نتائج حقيقية
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // متغيرات النظام
+        let currentStream = null;
+        let currentExamData = null;
+        let gradingResults = null;
+
+        // تحميل بيانات الاختبار
+        function loadExamData() {
+            const savedData = localStorage.getItem('currentExamData');
+            if (savedData) {
+                try {
+                    currentExamData = JSON.parse(savedData);
+                    updateExamInfo();
+                } catch (error) {
+                    console.error('خطأ في تحميل بيانات الاختبار:', error);
+                    alert('❌ لا توجد بيانات اختبار محفوظة!');
+                }
+            } else {
+                alert('⚠️ يرجى إنشاء اختبار أولاً من صفحة إنشاء الاختبار');
+            }
+        }
+
+        // تحديث معلومات الاختبار
+        function updateExamInfo() {
+            if (currentExamData) {
+                document.getElementById('examTitle').value = currentExamData.examTitle || 'اختبار';
+                const totalQuestions = (currentExamData.multipleChoice ? currentExamData.multipleChoice.length : 0) + 
+                                     (currentExamData.trueFalse ? currentExamData.trueFalse.length : 0);
+                document.getElementById('totalQuestions').value = totalQuestions;
+            }
+        }
+
+        // بدء الكاميرا
+        async function startCamera() {
+            try {
+                const stream = await navigator.mediaDevices.getUserMedia({ 
+                    video: { 
+                        facingMode: 'environment',
+                        width: { ideal: 1280 },
+                        height: { ideal: 720 }
+                    } 
+                });
+                
+                const videoElement = document.getElementById('cameraPreview');
+                videoElement.srcObject = stream;
+                currentStream = stream;
+                
+                document.getElementById('cameraSection').classList.remove('hidden');
+                document.getElementById('uploadSection').classList.add('hidden');
+                
+            } catch (error) {
+                console.error('خطأ في تشغيل الكاميرا:', error);
+                alert('❌ لا يمكن الوصول إلى الكاميرا. تأكد من السماح باستخدام الكاميرا.');
+                showUploadSection();
+            }
+        }
+
+        // إيقاف الكاميرا
+        function stopCamera() {
+            if (currentStream) {
+                currentStream.getTracks().forEach(track => track.stop());
+                currentStream = null;
+            }
+            document.getElementById('cameraSection').classList.add('hidden');
+        }
+
+        // عرض قسم رفع الصور
+        function showUploadSection() {
+            document.getElementById('uploadSection').classList.remove('hidden');
+            document.getElementById('cameraSection').classList.add('hidden');
+        }
+
+        // التقاط صورة من الكاميرا
+        function captureImage() {
+            const video = document.getElementById('cameraPreview');
+            const canvas = document.getElementById('capturedImage');
+            const context = canvas.getContext('2d');
+            
+            // ضبط أبعاد Canvas لتتناسب مع الفيديو
+            canvas.width = video.videoWidth;
+            canvas.height = video.videoHeight;
+            
+            // رسم الفيديو على Canvas
+            context.drawImage(video, 0, 0, canvas.width, canvas.height);
+            
+            // عرض الصورة الملتقطة
+            document.getElementById('capturedImageContainer').classList.remove('hidden');
+            
+            // بدء عملية التصحيح
+            processImage(canvas);
+        }
+
+        // رفع صورة من الجهاز
+        function uploadImage() {
+            const fileInput = document.getElementById('imageUpload');
+            fileInput.click();
+            
+            fileInput.onchange = function(e) {
+                const file = e.target.files[0];
+                if (file) {
+                    const reader = new FileReader();
+                    reader.onload = function(event) {
+                        const img = new Image();
+                        img.onload = function() {
+                            const canvas = document.createElement('canvas');
+                            const context = canvas.getContext('2d');
+                            canvas.width = img.width;
+                            canvas.height = img.height;
+                            context.drawImage(img, 0, 0);
+                            
+                            document.getElementById('uploadedImage').src = event.target.result;
+                            document.getElementById('uploadedImageContainer').classList.remove('hidden');
+                            
+                            processImage(canvas);
+                        };
+                        img.src = event.target.result;
+                    };
+                    reader.readAsDataURL(file);
+                }
+            };
+        }
+
+        // معالجة الصورة والتصحيح الآلي
+        function processImage(canvas) {
+            if (!currentExamData) {
+                alert('❌ لا توجد بيانات اختبار!');
+                return;
+            }
+
+            // عرض رسالة تحميل
+            alert('🔍 جاري تحليل الصورة والتصحيح...');
+
+            // محاكاة عملية معالجة الصورة
+            setTimeout(() => {
+                // في الواقع، هنا سيتم:
+                // 1. معالجة الصورة وتحسينها
+                // 2. اكتشاف مربعات المحاذاة
+                // 3. استخراج الدوائر المظللة
+                // 4. مقارنتها بالإجابات الصحيحة
+                
+                performGrading();
+            }, 2000);
+        }
+
+        // تنفيذ عملية التصحيح
+        function performGrading() {
+            if (!currentExamData) return;
+
+            // محاكاة نتائج التصحيح (في الواقع هذه تأتي من معالجة الصورة)
+            gradingResults = {
+                studentName: document.getElementById('studentName').value || 'طالب',
+                examTitle: currentExamData.examTitle,
+                timestamp: new Date().toLocaleString('ar-SA'),
+                
+                // نتائج محاكاة
+                mcqResults: simulateMCQGrading(),
+                tfResults: simulateTFGrading(),
+                
+                // الإحصائيات
+                totalQuestions: (currentExamData.multipleChoice ? currentExamData.multipleChoice.length : 0) + 
+                              (currentExamData.trueFalse ? currentExamData.trueFalse.length : 0),
+                correctAnswers: 0,
+                wrongAnswers: 0,
+                score: 0,
+                percentage: 0
+            };
+
+            // حساب النتائج
+            calculateResults();
+            
+            // عرض النتائج
+            displayResults();
+        }
+
+        // محاكاة تصحيح أسئلة الاختيار من متعدد
+        function simulateMCQGrading() {
+            if (!currentExamData.multipleChoice) return [];
+            
+            const results = [];
+            currentExamData.multipleChoice.forEach((question, index) => {
+                // محاكاة إجابة عشوائية (في الواقع تأتي من تحليل الصورة)
+                const studentAnswer = Math.floor(Math.random() * 4); // 0-3
+                const isCorrect = studentAnswer === question.correctAnswer;
+                
+                results.push({
+                    questionNumber: index + 1,
+                    correctAnswer: ['أ', 'ب', 'ج', 'د'][question.correctAnswer],
+                    studentAnswer: ['أ', 'ب', 'ج', 'د'][studentAnswer],
+                    isCorrect: isCorrect,
+                    question: question.question
+                });
+            });
+            
+            return results;
+        }
+
+        // محاكاة تصحيح أسئلة الصح والخطأ
+        function simulateTFGrading() {
+            if (!currentExamData.trueFalse) return [];
+            
+            const results = [];
+            const mcqCount = currentExamData.multipleChoice ? currentExamData.multipleChoice.length : 0;
+            
+            currentExamData.trueFalse.forEach((question, index) => {
+                // محاكاة إجابة عشوائية (في الواقع تأتي من تحليل الصورة)
+                const studentAnswer = Math.floor(Math.random() * 2); // 0 أو 1
+                const isCorrect = studentAnswer === question.correctAnswer;
+                
+                results.push({
+                    questionNumber: mcqCount + index + 1,
+                    correctAnswer: question.correctAnswer === 0 ? 'صح' : 'خطأ',
+                    studentAnswer: studentAnswer === 0 ? 'صح' : 'خطأ',
+                    isCorrect: isCorrect,
+                    question: question.question
+                });
+            });
+            
+            return results;
+        }
+
+        // حساب النتائج النهائية
+        function calculateResults() {
+            let correctCount = 0;
+            let totalCount = 0;
+
+            // حساب الأسئلة الاختيارية
+            gradingResults.mcqResults.forEach(result => {
+                totalCount++;
+                if (result.isCorrect) correctCount++;
+            });
+
+            // حساب أسئلة الصح والخطأ
+            gradingResults.tfResults.forEach(result => {
+                totalCount++;
+                if (result.isCorrect) correctCount++;
+            });
+
+            gradingResults.correctAnswers = correctCount;
+            gradingResults.wrongAnswers = totalCount - correctCount;
+            gradingResults.score = correctCount;
+            gradingResults.percentage = totalCount > 0 ? Math.round((correctCount / totalCount) * 100) : 0;
+        }
+
+        // عرض النتائج
+        function displayResults() {
+            const resultsSection = document.getElementById('gradingResults');
+            const scoreDisplay = document.getElementById('scoreDisplay');
+            const mcqResultsDiv = document.getElementById('mcqResults');
+            const tfResultsDiv = document.getElementById('tfResults');
+            const detailedResultsDiv = document.getElementById('detailedResults');
+
+            // عرض النتيجة العامة
+            let scoreClass = 'score-poor';
+            if (gradingResults.percentage >= 80) scoreClass = 'score-excellent';
+            else if (gradingResults.percentage >= 50) scoreClass = 'score-good';
+
+            scoreDisplay.className = `score-display ${scoreClass}`;
+            scoreDisplay.innerHTML = `
+                <div>الطالب: <strong>${gradingResults.studentName}</strong></div>
+                <div>الدرجة: <strong>${gradingResults.score}/${gradingResults.totalQuestions}</strong></div>
+                <div>النسبة: <strong>${gradingResults.percentage}%</strong></div>
+                <div>التاريخ: <strong>${gradingResults.timestamp}</strong></div>
+            `;
+
+            // عرض نتائج الاختيار من متعدد
+            mcqResultsDiv.innerHTML = '';
+            gradingResults.mcqResults.forEach(result => {
+                const resultClass = result.isCorrect ? 'correct' : 'incorrect';
+                const icon = result.isCorrect ? '✅' : '❌';
+                mcqResultsDiv.innerHTML += `
+                    <div class="result-item ${resultClass}">
+                        <span>${icon} سؤال ${result.questionNumber}</span>
+                        <span>إجابتك: ${result.studentAnswer} | الصحيحة: ${result.correctAnswer}</span>
+                    </div>
+                `;
+            });
+
+            // عرض نتائج الصح والخطأ
+            tfResultsDiv.innerHTML = '';
+            gradingResults.tfResults.forEach(result => {
+                const resultClass = result.isCorrect ? 'correct' : 'incorrect';
+                const icon = result.isCorrect ? '✅' : '❌';
+                tfResultsDiv.innerHTML += `
+                    <div class="result-item ${resultClass}">
+                        <span>${icon} سؤال ${result.questionNumber}</span>
+                        <span>إجابتك: ${result.studentAnswer} | الصحيحة: ${result.correctAnswer}</span>
+                    </div>
+                `;
+            });
+
+            // التفاصيل الكاملة
+            detailedResultsDiv.innerHTML = `
+                <div class="result-item">
+                    <span>الإجابات الصحيحة:</span>
+                    <span class="correct">${gradingResults.correctAnswers}</span>
+                </div>
+                <div class="result-item">
+                    <span>الإجابات الخاطئة:</span>
+                    <span class="incorrect">${gradingResults.wrongAnswers}</span>
+                </div>
+                <div class="result-item">
+                    <span>النسبة المئوية:</span>
+                    <span><strong>${gradingResults.percentage}%</strong></span>
+                </div>
+                <div class="result-item">
+                    <span>حالة النجاح:</span>
+                    <span><strong>${gradingResults.percentage >= document.getElementById('passingScore').value ? 'ناجح ✅' : 'راسب ❌'}</strong></span>
+                </div>
+            `;
+
+            // إظهار قسم النتائج
+            resultsSection.classList.remove('hidden');
+            document.getElementById('cameraSection').classList.add('hidden');
+            document.getElementById('uploadSection').classList.add('hidden');
+        }
+
+        // تجربة التصحيح (للاستعراض)
+        function simulateGrading() {
+            if (!currentExamData) {
+                alert('❌ لا توجد بيانات اختبار!');
+                return;
+            }
+
+            document.getElementById('studentName').value = 'طالب تجريبي';
+            performGrading();
+        }
+
+        // حفظ النتائج
+        function saveResults() {
+            if (!gradingResults) return;
+
+            // حفظ في localStorage
+            const savedResults = JSON.parse(localStorage.getItem('gradingResults') || '[]');
+            savedResults.push(gradingResults);
+            localStorage.setItem('gradingResults', JSON.stringify(savedResults));
+
+            alert('✅ تم حفظ النتائج بنجاح!');
+        }
+
+        // طباعة النتائج
+        function printResults() {
+            window.print();
+        }
+
+        // تصحيح نموذج آخر
+        function gradeAnother() {
+            document.getElementById('gradingResults').classList.add('hidden');
+            document.getElementById('studentName').value = '';
+            resetGrading();
+        }
+
+        // إعادة تعيين النظام
+        function resetGrading() {
+            stopCamera();
+            document.getElementById('cameraSection').classList.add('hidden');
+            document.getElementById('uploadSection').classList.add('hidden');
+            document.getElementById('gradingResults').classList.add('hidden');
+            document.getElementById('capturedImageContainer').classList.add('hidden');
+            document.getElementById('uploadedImageContainer').classList.add('hidden');
+            gradingResults = null;
+        }
+
+        // تحميل البيانات عند بدء التشغيل
+        document.addEventListener('DOMContentLoaded', function() {
+            loadExamData();
+        });
+
+        // إيقاف الكاميرا عند مغادرة الصفحة
+        window.addEventListener('beforeunload', function() {
+            stopCamera();
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,563 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>بنك الأسئلة - إدارة المحتوى</title>
+    <link rel="stylesheet" href="styles/main.css">
+    <style>
+        .question-bank {
+            background: #f8f9fa;
+            padding: 30px;
+            border-radius: 15px;
+            margin-bottom: 30px;
+        }
+
+        .bank-controls {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+            margin-bottom: 25px;
+        }
+
+        .search-box {
+            position: relative;
+        }
+
+        .search-box input {
+            width: 100%;
+            padding: 12px 45px 12px 15px;
+            border: 2px solid #e9ecef;
+            border-radius: 25px;
+            font-size: 1em;
+        }
+
+        .search-icon {
+            position: absolute;
+            left: 15px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: #7f8c8d;
+        }
+
+        .filters {
+            display: flex;
+            gap: 15px;
+            align-items: center;
+        }
+
+        .filter-select {
+            padding: 10px 15px;
+            border: 2px solid #e9ecef;
+            border-radius: 8px;
+            background: white;
+            font-size: 0.9em;
+        }
+
+        .questions-stats {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 15px;
+            margin-bottom: 25px;
+        }
+
+        .stat-card {
+            background: white;
+            padding: 20px;
+            border-radius: 10px;
+            text-align: center;
+            box-shadow: 0 3px 15px rgba(0,0,0,0.08);
+        }
+
+        .stat-number {
+            font-size: 2em;
+            font-weight: bold;
+            color: #3498db;
+            margin-bottom: 5px;
+        }
+
+        .stat-label {
+            color: #7f8c8d;
+            font-size: 0.9em;
+        }
+
+        .questions-list {
+            background: white;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 3px 15px rgba(0,0,0,0.08);
+        }
+
+        .question-item {
+            padding: 20px;
+            border-bottom: 1px solid #e9ecef;
+            transition: background 0.3s ease;
+        }
+
+        .question-item:hover {
+            background: #f8f9fa;
+        }
+
+        .question-item:last-child {
+            border-bottom: none;
+        }
+
+        .question-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            margin-bottom: 15px;
+        }
+
+        .question-text {
+            flex: 1;
+            font-weight: 600;
+            color: #2c3e50;
+            line-height: 1.5;
+        }
+
+        .question-meta {
+            display: flex;
+            gap: 10px;
+            margin-right: 15px;
+        }
+
+        .question-type {
+            background: #3498db;
+            color: white;
+            padding: 4px 8px;
+            border-radius: 4px;
+            font-size: 0.8em;
+        }
+
+        .question-type.multiple {
+            background: #9b59b6;
+        }
+
+        .question-type.truefalse {
+            background: #e74c3c;
+        }
+
+        .question-subject {
+            background: #2ecc71;
+            color: white;
+            padding: 4px 8px;
+            border-radius: 4px;
+            font-size: 0.8em;
+        }
+
+        .question-options {
+            margin: 15px 0;
+            padding-right: 20px;
+        }
+
+        .option-row {
+            display: flex;
+            align-items: center;
+            margin: 8px 0;
+            padding: 8px;
+            background: #f8f9fa;
+            border-radius: 6px;
+        }
+
+        .option-letter {
+            width: 25px;
+            height: 25px;
+            background: #34495e;
+            color: white;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            margin-left: 10px;
+            font-size: 0.8em;
+        }
+
+        .option-letter.correct {
+            background: #27ae60;
+        }
+
+        .question-actions {
+            display: flex;
+            gap: 10px;
+            margin-top: 15px;
+        }
+
+        .btn-small {
+            padding: 6px 12px;
+            font-size: 0.8em;
+        }
+
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.5);
+            z-index: 1000;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .modal-content {
+            background: white;
+            padding: 30px;
+            border-radius: 15px;
+            width: 90%;
+            max-width: 600px;
+            max-height: 90vh;
+            overflow-y: auto;
+        }
+
+        .modal-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 25px;
+            padding-bottom: 15px;
+            border-bottom: 2px solid #f8f9fa;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 600;
+            color: #2c3e50;
+        }
+
+        .form-group input, .form-group select, .form-group textarea {
+            width: 100%;
+            padding: 12px 15px;
+            border: 2px solid #e9ecef;
+            border-radius: 8px;
+            font-size: 1em;
+            transition: all 0.3s ease;
+        }
+
+        .form-group input:focus, .form-group select:focus, .form-group textarea:focus {
+            border-color: #3498db;
+            box-shadow: 0 0 0 3px rgba(52, 152, 219, 0.1);
+            outline: none;
+        }
+
+        .options-container {
+            border: 2px solid #e9ecef;
+            border-radius: 8px;
+            padding: 15px;
+            background: #f8f9fa;
+        }
+
+        .option-input-group {
+            display: flex;
+            align-items: center;
+            margin-bottom: 10px;
+        }
+
+        .option-input-group:last-child {
+            margin-bottom: 0;
+        }
+
+        .option-label {
+            width: 30px;
+            font-weight: bold;
+            color: #2c3e50;
+        }
+
+        .option-input {
+            flex: 1;
+            margin: 0 10px;
+        }
+
+        .correct-option {
+            width: 120px;
+        }
+
+        .import-export {
+            background: white;
+            padding: 25px;
+            border-radius: 10px;
+            margin-top: 30px;
+            box-shadow: 0 3px 15px rgba(0,0,0,0.08);
+        }
+
+        .ie-buttons {
+            display: flex;
+            gap: 15px;
+            margin-top: 15px;
+        }
+
+        @media (max-width: 768px) {
+            .bank-controls {
+                grid-template-columns: 1fr;
+            }
+            
+            .question-header {
+                flex-direction: column;
+                gap: 10px;
+            }
+            
+            .question-meta {
+                margin-right: 0;
+            }
+            
+            .ie-buttons {
+                flex-direction: column;
+            }
+        }
+    </style>
+</head>
+<body>
+    <nav class="main-nav">
+        <a href="index.html">🏠 الرئيسية</a>
+        <a href="student-answer-sheet.html">📝 نموذج الطالب</a>
+        <a href="auto-grading.html">📱 التصحيح الآلي</a>
+        <a href="question-bank.html" class="nav-active">📚 بنك الأسئلة</a>
+    </nav>
+    
+    <div class="container">
+        <div class="header">
+            <h1>بنك الأسئلة</h1>
+            <p>إدارة وتنظيم الأسئلة وإنشاء مكتبة شاملة للاختبارات</p>
+        </div>
+
+        <div class="question-bank">
+            <div class="bank-controls">
+                <div class="search-box">
+                    <input type="text" id="searchQuestions" placeholder="🔍 ابحث في الأسئلة...">
+                    <span class="search-icon">🔍</span>
+                </div>
+                <div class="filters">
+                    <select id="typeFilter" class="filter-select">
+                        <option value="">جميع الأنواع</option>
+                        <option value="multiple">اختيار من متعدد</option>
+                        <option value="truefalse">صح وخطأ</option>
+                    </select>
+                    <select id="subjectFilter" class="filter-select">
+                        <option value="">جميع المواد</option>
+                        <option value="كيمياء">كيمياء</option>
+                        <option value="فيزياء">فيزياء</option>
+                        <option value="أحياء">أحياء</option>
+                        <option value="رياضيات">رياضيات</option>
+                    </select>
+                    <button class="btn btn-primary" onclick="openAddQuestionModal()">
+                        ➕ إضافة سؤال
+                    </button>
+                </div>
+            </div>
+
+            <div class="questions-stats">
+                <div class="stat-card">
+                    <div class="stat-number" id="totalQuestions">0</div>
+                    <div class="stat-label">إجمالي الأسئلة</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-number" id="multipleQuestions">0</div>
+                    <div class="stat-label">اختيار من متعدد</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-number" id="trueFalseQuestions">0</div>
+                    <div class="stat-label">صح وخطأ</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-number" id="subjectsCount">0</div>
+                    <div class="stat-label">عدد المواد</div>
+                </div>
+            </div>
+
+            <div class="questions-list" id="questionsList">
+                <!-- سيتم عرض الأسئلة هنا -->
+            </div>
+        </div>
+
+        <div class="import-export">
+            <h3>استيراد وتصدير الأسئلة</h3>
+            <p>يمكنك استيراد الأسئلة من ملف JSON أو تصديرها للنسخ الاحتياطي</p>
+            <div class="ie-buttons">
+                <button class="btn btn-secondary" onclick="exportQuestions()">
+                    📤 تصدير الأسئلة
+                </button>
+                <button class="btn btn-info" onclick="importQuestions()">
+                    📥 استيراد أسئلة
+                </button>
+                <button class="btn btn-warning" onclick="showSampleData()">
+                    🎯 بيانات تجريبية
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- نافذة إضافة/تعديل سؤال -->
+    <div id="questionModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2 id="modalTitle">إضافة سؤال جديد</h2>
+                <button class="btn btn-small" onclick="closeQuestionModal()">✕</button>
+            </div>
+            
+            <form id="questionForm">
+                <input type="hidden" id="questionId">
+                
+                <div class="form-group">
+                    <label for="questionText">نص السؤال:</label>
+                    <textarea id="questionText" rows="3" placeholder="أدخل نص السؤال هنا..."></textarea>
+                </div>
+
+                <div class="form-group">
+                    <label for="questionType">نوع السؤال:</label>
+                    <select id="questionType" onchange="toggleOptions()">
+                        <option value="multiple">اختيار من متعدد</option>
+                        <option value="truefalse">صح وخطأ</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label for="questionSubject">المادة:</label>
+                    <input type="text" id="questionSubject" placeholder="مثال: كيمياء، فيزياء...">
+                </div>
+
+                <div id="optionsSection">
+                    <div class="form-group">
+                        <label>خيارات الإجابة:</label>
+                        <div class="options-container">
+                            <div class="option-input-group">
+                                <span class="option-label">أ</span>
+                                <input type="text" class="option-input" id="option1" placeholder="النص الأول">
+                                <select class="correct-option" onchange="setCorrectAnswer(0)">
+                                    <option value="false">خاطئ</option>
+                                    <option value="true">صحيح</option>
+                                </select>
+                            </div>
+                            <div class="option-input-group">
+                                <span class="option-label">ب</span>
+                                <input type="text" class="option-input" id="option2" placeholder="النص الثاني">
+                                <select class="correct-option" onchange="setCorrectAnswer(1)">
+                                    <option value="false">خاطئ</option>
+                                    <option value="true">صحيح</option>
+                                </select>
+                            </div>
+                            <div class="option-input-group">
+                                <span class="option-label">ج</span>
+                                <input type="text" class="option-input" id="option3" placeholder="النص الثالث">
+                                <select class="correct-option" onchange="setCorrectAnswer(2)">
+                                    <option value="false">خاطئ</option>
+                                    <option value="true">صحيح</option>
+                                </select>
+                            </div>
+                            <div class="option-input-group">
+                                <span class="option-label">د</span>
+                                <input type="text" class="option-input" id="option4" placeholder="النص الرابع">
+                                <select class="correct-option" onchange="setCorrectAnswer(3)">
+                                    <option value="false">خاطئ</option>
+                                    <option value="true">صحيح</option>
+                                </select>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="action-buttons">
+                    <button type="button" class="btn btn-primary" onclick="saveQuestion()">
+                        💾 حفظ السؤال
+                    </button>
+                    <button type="button" class="btn btn-secondary" onclick="closeQuestionModal()">
+                        ❌ إلغاء
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <script src="scripts/app.js"></script>
+    <script src="scripts/questions.js"></script>
+    <script>
+        const questionBank = new QuestionBank();
+        
+        function openAddQuestionModal() {
+            document.getElementById('modalTitle').textContent = 'إضافة سؤال جديد';
+            document.getElementById('questionForm').reset();
+            document.getElementById('questionId').value = '';
+            document.getElementById('questionModal').style.display = 'flex';
+        }
+
+        function closeQuestionModal() {
+            document.getElementById('questionModal').style.display = 'none';
+        }
+
+        function toggleOptions() {
+            const type = document.getElementById('questionType').value;
+            const optionsSection = document.getElementById('optionsSection');
+            
+            if (type === 'truefalse') {
+                optionsSection.style.display = 'none';
+                // تعيين خيارات الصح والخطأ
+                document.getElementById('option1').value = 'صح';
+                document.getElementById('option2').value = 'خطأ';
+                document.getElementById('option3').value = '';
+                document.getElementById('option4').value = '';
+            } else {
+                optionsSection.style.display = 'block';
+            }
+        }
+
+        function setCorrectAnswer(index) {
+            // إعادة تعيين جميع الخيارات
+            document.querySelectorAll('.correct-option').forEach((select, i) => {
+                if (i !== index) {
+                    select.value = 'false';
+                }
+            });
+        }
+
+        function saveQuestion() {
+            questionBank.saveQuestion();
+        }
+
+        function editQuestion(id) {
+            questionBank.editQuestion(id);
+        }
+
+        function deleteQuestion(id) {
+            if (confirm('⚠️ هل أنت متأكد من حذف هذا السؤال؟')) {
+                questionBank.deleteQuestion(id);
+            }
+        }
+
+        function exportQuestions() {
+            questionBank.exportQuestions();
+        }
+
+        function importQuestions() {
+            questionBank.importQuestions();
+        }
+
+        function showSampleData() {
+            questionBank.loadSampleData();
+        }
+
+        // البحث والتصفية
+        document.getElementById('searchQuestions').addEventListener('input', (e) => {
+            questionBank.filterQuestions(e.target.value);
+        });
+
+        document.getElementById('typeFilter').addEventListener('change', (e) => {
+            questionBank.filterQuestions();
+        });
+
+        document.getElementById('subjectFilter').addEventListener('change', (e) => {
+            questionBank.filterQuestions();
+        });
+
+        // التهيئة عند التحميل
+        window.addEventListener('load', () => {
+            questionBank.loadQuestions();
+        });
+    </script>
+</body>
+</html>

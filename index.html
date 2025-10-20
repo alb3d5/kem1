@@ -1,0 +1,336 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>نظام KEM - التصحيح الآلي للاختبارات</title>
+    <link rel="stylesheet" href="styles/main.css">
+    <style>
+        body {
+            font-family: 'Simplified Arabic', 'Traditional Arabic', Tahoma, sans-serif;
+            margin: 0;
+            padding: 0;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: #333;
+            direction: rtl;
+            line-height: 1.6;
+            min-height: 100vh;
+        }
+        
+        .main-nav {
+            background: rgba(255, 255, 255, 0.95);
+            padding: 15px;
+            text-align: center;
+            box-shadow: 0 2px 20px rgba(0,0,0,0.1);
+            backdrop-filter: blur(10px);
+        }
+        
+        .main-nav a {
+            color: #2c3e50;
+            text-decoration: none;
+            margin: 0 12px;
+            padding: 10px 20px;
+            border-radius: 25px;
+            transition: all 0.3s ease;
+            font-weight: bold;
+            border: 2px solid transparent;
+        }
+        
+        .main-nav a:hover, .main-nav a.nav-active {
+            background: #e74c3c;
+            color: white;
+            transform: translateY(-2px);
+            border-color: #c0392b;
+        }
+        
+        .hero-section {
+            text-align: center;
+            padding: 80px 20px;
+            color: white;
+        }
+        
+        .hero-section h1 {
+            font-size: 3.5em;
+            margin-bottom: 20px;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+        }
+        
+        .hero-section p {
+            font-size: 1.3em;
+            margin-bottom: 30px;
+            opacity: 0.9;
+            max-width: 600px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+        
+        .features {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+            padding: 50px 20px;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        
+        .feature-card {
+            background: white;
+            padding: 30px;
+            border-radius: 15px;
+            text-align: center;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+            transition: transform 0.3s ease;
+        }
+        
+        .feature-card:hover {
+            transform: translateY(-10px);
+        }
+        
+        .feature-icon {
+            font-size: 3em;
+            margin-bottom: 20px;
+        }
+        
+        .feature-card h3 {
+            color: #2c3e50;
+            margin-bottom: 15px;
+        }
+        
+        .feature-card p {
+            color: #7f8c8d;
+            line-height: 1.6;
+        }
+        
+        .cta-section {
+            text-align: center;
+            padding: 60px 20px;
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+            margin: 50px 0;
+        }
+        
+        .cta-button {
+            display: inline-block;
+            background: #e74c3c;
+            color: white;
+            padding: 15px 40px;
+            border-radius: 50px;
+            text-decoration: none;
+            font-size: 1.2em;
+            font-weight: bold;
+            transition: all 0.3s ease;
+            border: 2px solid white;
+        }
+        
+        .cta-button:hover {
+            background: white;
+            color: #e74c3c;
+            transform: scale(1.05);
+        }
+        
+        .stats {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 20px;
+            padding: 50px 20px;
+            max-width: 1000px;
+            margin: 0 auto;
+            text-align: center;
+        }
+        
+        .stat-item {
+            background: rgba(255, 255, 255, 0.9);
+            padding: 20px;
+            border-radius: 10px;
+            backdrop-filter: blur(10px);
+        }
+        
+        .stat-number {
+            font-size: 2.5em;
+            font-weight: bold;
+            color: #e74c3c;
+            display: block;
+        }
+        
+        .stat-label {
+            color: #2c3e50;
+            font-weight: bold;
+        }
+        
+        footer {
+            background: #2c3e50;
+            color: white;
+            text-align: center;
+            padding: 30px 20px;
+            margin-top: 50px;
+        }
+        
+        @media (max-width: 768px) {
+            .hero-section h1 {
+                font-size: 2.5em;
+            }
+            
+            .features {
+                grid-template-columns: 1fr;
+            }
+            
+            .main-nav a {
+                display: block;
+                margin: 5px 0;
+            }
+        }
+    </style>
+</head>
+<body>
+  <nav class="main-nav">
+    <a href="index.html" class="nav-active">🏠 الرئيسية</a>
+    <a href="create-exam.html">📝 إنشاء اختبار</a> <!-- تأكد من أن هذا الرابط صحيح -->
+    <a href="student-answer-sheet.html">📄 نماذج الإجابة</a>
+    <a href="auto-grading.html">📱 التصحيح الآلي</a>
+    <a href="question-bank.html">📚 بنك الأسئلة</a>
+</nav>
+
+    <div class="hero-section">
+        <h1>نظام KEM للتصحيح الآلي</h1>
+        <p>حوّل تقييمك التعليمي إلى تجربة ذكية وسريعة مع نظام التصحيح الآلي المتكامل</p>
+        <a href="create-exam.html" class="cta-button">ابدأ الآن - أنشئ اختبارك الأول</a>
+    </div>
+
+    <div class="features">
+        <div class="feature-card">
+            <div class="feature-icon">📝</div>
+            <h3>إنشاء اختبارات ذكية</h3>
+            <p>أنشئ اختبارات متعددة الخيارات وصح/خطأ بسهولة مع خيارات خلط الأسئلة والخيارات تلقائياً</p>
+        </div>
+        
+        <div class="feature-card">
+            <div class="feature-icon">📄</div>
+            <h3>نماذج إجابة قابلة للطباعة</h3>
+            <p>اطبع نماذج إجابة مهيأة للتصحيح الآلي مع دوائر تظليل واضحة ومحاذاة دقيقة</p>
+        </div>
+        
+        <div class="feature-card">
+            <div class="feature-icon">📱</div>
+            <h3>تصحيح آلي بالكاميرا</h3>
+            <p>صحح نماذج الطلاب تلقائياً باستخدام كاميرا الهاتف مع استخراج النتائج فورياً</p>
+        </div>
+        
+        <div class="feature-card">
+            <div class="feature-icon">📊</div>
+            <h3>تقارير وتحليلات</h3>
+            <p>احصل على تقارير مفصلة عن أداء الطلاب وإحصائيات دقيقة عن نتائج الاختبارات</p>
+        </div>
+    </div>
+
+    <div class="stats">
+        <div class="stat-item">
+            <span class="stat-number">⏱️</span>
+            <span class="stat-label">توفير 90% من وقت التصحيح</span>
+        </div>
+        <div class="stat-item">
+            <span class="stat-number">🎯</span>
+            <span class="stat-label">دقة تصحيح تصل إلى 99%</span>
+        </div>
+        <div class="stat-item">
+            <span class="stat-number">📈</span>
+            <span class="stat-label">تحليلات أداء فورية</span>
+        </div>
+        <div class="stat-item">
+            <span class="stat-number">💾</span>
+            <span class="stat-label">تخزين آمن للنتائج</span>
+        </div>
+    </div>
+
+    <div class="cta-section">
+        <h2 style="color: white; margin-bottom: 20px;">جاهز لتحويل تقييمك التعليمي؟</h2>
+        <p style="color: white; margin-bottom: 30px; opacity: 0.9;">انضم إلى المئات من المعلمين الذين يستخدمون نظام KEM لتسهيل عملية التصحيح</p>
+        <a href="create-exam.html" class="cta-button">🎯 ابدأ تجربتك المجانية الآن</a>
+    </div>
+
+    <footer>
+        <p>نظام KEM للتصحيح الآلي للاختبارات - تم التطوير بخبرة تعليمية</p>
+        <p>© 2024 جميع الحقوق محفوظة - نسخة 2.0</p>
+    </footer>
+
+    <script>
+        // تأثيرات بسيطة للصفحة الرئيسية
+        document.addEventListener('DOMContentLoaded', function() {
+            // تأثير ظهور العناصر بتتابع
+            const featureCards = document.querySelectorAll('.feature-card');
+            featureCards.forEach((card, index) => {
+                card.style.opacity = '0';
+                card.style.transform = 'translateY(30px)';
+                
+                setTimeout(() => {
+                    card.style.transition = 'all 0.6s ease';
+                    card.style.opacity = '1';
+                    card.style.transform = 'translateY(0)';
+                }, 200 * index);
+            });
+            
+            // تأثير العدادات (يمكن تطويره لاحقاً)
+            const statNumbers = document.querySelectorAll('.stat-number');
+            statNumbers.forEach(stat => {
+                stat.style.opacity = '0';
+                setTimeout(() => {
+                    stat.style.transition = 'opacity 0.5s ease';
+                    stat.style.opacity = '1';
+                }, 1000);
+            });
+        });
+        // حفظ الأسئلة المنشأة في localStorage لنقلها للصفحات الأخرى
+function saveCurrentExam() {
+    const numMultipleChoice = parseInt(document.getElementById('numMultipleChoice').value);
+    const numTrueFalse = parseInt(document.getElementById('numTrueFalse').value);
+    
+    // الحصول على الأسئلة المختارة فعلياً
+    const multipleChoiceQuestions = questions.filter(q => q.type === 'multiple');
+    const trueFalseQuestions = questions.filter(q => q.type === 'truefalse');
+    
+    let selectedMultipleChoice = getRandomQuestions(multipleChoiceQuestions, numMultipleChoice);
+    let selectedTrueFalse = getRandomQuestions(trueFalseQuestions, numTrueFalse);
+    
+    const shuffleQuestionsEnabled = document.getElementById('shuffleQuestions').checked;
+    const shuffleOptionsEnabled = document.getElementById('shuffleOptions').checked;
+    
+    if (shuffleQuestionsEnabled) {
+        selectedMultipleChoice = shuffleQuestions(selectedMultipleChoice);
+        selectedTrueFalse = shuffleQuestions(selectedTrueFalse);
+    }
+    
+    // حفظ البيانات
+    const examData = {
+        multipleChoice: selectedMultipleChoice,
+        trueFalse: selectedTrueFalse,
+        totalMCQ: numMultipleChoice,
+        totalTF: numTrueFalse,
+        title: document.getElementById('examTitle').value,
+        timestamp: new Date().toISOString()
+    };
+    
+    localStorage.setItem('currentExam', JSON.stringify(examData));
+    return examData;
+}
+
+// الانتقال لنموذج الطالب مع البيانات
+function goToStudentAnswerSheet() {
+    const examData = saveCurrentExam();
+    if (examData.multipleChoice.length === 0 && examData.trueFalse.length === 0) {
+        alert('⚠️ يرجى إنشاء الاختبار أولاً');
+        return;
+    }
+    window.location.href = 'student-answer-sheet.html';
+}
+
+// الانتقال للتصحيح الآلي مع البيانات
+function goToAutoGrading() {
+    const examData = saveCurrentExam();
+    if (examData.multipleChoice.length === 0 && examData.trueFalse.length === 0) {
+        alert('⚠️ يرجى إنشاء الاختبار أولاً');
+        return;
+    }
+    window.location.href = 'auto-grading.html';
+}
+    </script>
+</body>
+</html>
